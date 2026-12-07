@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparechips — The world is short on chips</title>
+  <meta name="description" content="The chip shortage is everywhere. So are spare chips. Back a proposed market for the chips that get left behind.">
+  <meta name="theme-color" content="#f8f5eb">
+  <link rel="canonical" href="https://ihavesparechips.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sparechips">
+  <meta property="og:title" content="The world is short on chips.">
+  <meta property="og:description" content="Some people have spare chips. Some people need chips. We’re raising a round.">
+  <meta property="og:url" content="https://ihavesparechips.com/">
+  <meta property="og:image" content="https://ihavesparechips.com/assets/sparechips-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A golden potato chip displayed on a steel plinth">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Sparechips home"><span class="brand-mark" aria-hidden="true"></span>sparechips<span class="brand-dot">.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#thesis">Thesis</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <button class="share-button" type="button" data-share hidden><span data-share-label>Share</span> <span aria-hidden="true">↗</span></button>
+      <span class="visually-hidden" role="status" data-share-status></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="round-label"><span aria-hidden="true"></span> Series A is open</p>
+        <h1 id="hero-title">The world is<br>short on <em>chips.</em></h1>
+        <p class="hero-deck">Some people have spare chips. Some people need chips. We’re building the case for an immutable market between the two.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#contribute" data-focus-fund>Back the round <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#thesis">Read the thesis <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-image">
+          <img src="assets/surplus.webp" width="1120" height="840" alt="A golden ridged potato chip propped up on a brushed steel plinth.">
+          <span class="image-label">Specimen <strong>001</strong></span>
+        </div>
+        <figcaption><span>Surplus inventory</span><span>Potato · salted</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="thesis wrap" id="thesis" aria-labelledby="thesis-title">
+      <p class="eyebrow">The thesis</p>
+      <div class="thesis-layout">
+        <h2 id="thesis-title">The last chip is an inventory problem.</h2>
+        <div class="section-prose">
+          <p>There’s a great deal of coverage about the chip shortage. At the same time, I’ve seen chips abandoned on plates, left in bowls and returned to kitchens with no clear path to a second owner.</p>
+          <p>I’ve worked in programming, supply chains and large-scale projects. I would recognise stranded inventory anywhere, including at lunch.</p>
+          <p class="founder">The founder, Sparechips</p>
+        </div>
+      </div>
+      <div class="match-strip" aria-label="From surplus chips to a matched request">
+        <div><strong>Spare chips</strong><span>A chip has become available.</span></div>
+        <span class="match-arrow" aria-hidden="true">→</span>
+        <div><strong>The market</strong><span>At least two parties want an outcome.</span></div>
+        <span class="match-arrow" aria-hidden="true">→</span>
+        <div><strong>Chips received</strong><span>Ideally at serving temperature.</span></div>
+      </div>
+    </section>
+
+    <section class="protocol section-dark" id="protocol" aria-labelledby="protocol-title">
+      <div class="wrap section-space">
+        <header class="section-heading">
+          <p class="eyebrow">Proposed app</p>
+          <h2 id="protocol-title">The spare chip protocol.</h2>
+          <p>Every plate is a supply node. Every appetite is a request for capacity.</p>
+        </header>
+        <div class="protocol-grid">
+          <article class="protocol-card">
+            <h3>I have spare chips<span aria-hidden="true">↗</span></h3>
+            <ol class="steps">
+              <li><div><strong>Download the app.</strong><p>Set up a profile with your name, address, date of birth and BMI. Photographing a plate calls for a surprisingly detailed onboarding process.</p></div></li>
+              <li><div><strong>Declare your meal.</strong><p>Tell us whether chips will be served. A meal without chips is valuable training data.</p></div></li>
+              <li><div><strong>Take a photo halfway through.</strong><p>Our proposed model forecasts leftovers and writes a contract with the chip count and pickup location to an immutable ledger.</p></div></li>
+            </ol>
+          </article>
+          <article class="protocol-card">
+            <h3>I need chips<span aria-hidden="true">↘</span></h3>
+            <ol class="steps">
+              <li><div><strong>Download the app.</strong><p>Open a request with the number of chips you need, where you need them and when.</p></div></li>
+              <li><div><strong>Specify serving conditions.</strong><p>Give us a temperature and condiment. The engine treats these as hard constraints. An unrequested aioli is a failed match.</p></div></li>
+              <li><div><strong>Confirm receipt.</strong><p>Close the contract once the chips arrive. The ledger remembers the handover long after you’ve eaten it.</p></div></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engineering wrap section-space" id="engineering" aria-labelledby="engineering-title">
+      <header class="section-heading heading-split">
+        <div>
+          <p class="eyebrow">Engineering</p>
+          <h2 id="engineering-title">Hard problems.<br>Soft deadlines.</h2>
+        </div>
+        <p>A match must fit the pickup window, the route and the condiment. Two advances in scheduling and routing suggest a path forward.</p>
+      </header>
+      <div class="research-grid">
+        <article class="research-card">
+          <p class="research-stat">150,020</p>
+          <h3>Scheduling exponent</h3>
+          <p>OpenAI’s initial proof put three-machine, unit-time scheduling in polynomial time. Its runtime bound has an exponent of 150,020. We intend to serve the chip while it’s warm.</p>
+          <a class="source-link" href="https://github.com/openai/math/blob/main/preprints/A-polynomial-time-algorithm-for-three-machine-unit-job-scheduling-September-24-2026/paper.pdf">Read the scheduling proof <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="research-card">
+          <p class="research-stat">10.4<span>%</span></p>
+          <h3>Warehouse routing gain</h3>
+          <p>Google Cloud reports that AlphaEvolve improved routing efficiency at FM Logistic by 10.4%. In separate research it tightened the metric travelling salesperson hardness bound from 117/116 to 111/110.</p>
+          <div class="research-links">
+            <a class="source-link" href="https://cloud.google.com/blog/products/ai-machine-learning/how-fm-logistic-tackled-the-traveling-salesman-problem-at-warehouse-scale-with-alphaevolve">Warehouse case study <span aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://doi.org/10.48550/arXiv.2509.18057">Routing paper <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="funding" id="funding" aria-labelledby="funding-title">
+      <div class="wrap funding-layout section-space">
+        <div>
+          <p class="eyebrow">The round</p>
+          <h2 id="funding-title">Capital before condiments.</h2>
+          <p>Founder pedigree can open a round. Revenue growth can reprice it. A sufficiently large seed can make the intermediate stages feel optional.</p>
+          <p>We’re looking for founding backers willing to fund a remarkably complicated stack for the last chip on a plate.</p>
+          <a href="#contribute" class="button button-dark" data-focus-fund>Make a contribution <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="funding-benchmarks">
+          <p class="eyebrow">Published funding benchmarks</p>
+          <article class="benchmark">
+            <div><h3>Thinking Machines Lab</h3><p>July 2025 seed valuation</p></div>
+            <a href="https://www.reuters.com/technology/mira-muratis-ai-startup-thinking-machines-raises-2-billion-a16z-led-round-2025-07-15/" aria-label="Source for Thinking Machines Lab seed valuation">US$12B <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="benchmark">
+            <div><h3>Anysphere</h3><p>November 2025 Series D valuation</p></div>
+            <a href="https://cursor.com/blog/series-d" aria-label="Source for Anysphere Series D valuation">US$29.3B <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="benchmark">
+            <div><h3>Safe Superintelligence</h3><p>Reported April 2025 valuation</p></div>
+            <a href="https://www.reuters.com/technology/artificial-intelligence/alphabet-nvidia-invest-openai-co-founder-sutskevers-ssi-source-says-2025-04-12/" aria-label="Source for Safe Superintelligence valuation">US$32B <span aria-hidden="true">↗</span></a>
+          </article>
+          <div class="benchmark ours">
+            <div><h3>Sparechips</h3><p>Suggested founding contribution</p></div>
+            <strong>AU$5</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap wrap section-space" id="roadmap" aria-labelledby="roadmap-title">
+      <header class="section-heading">
+        <p class="eyebrow">Product roadmap</p>
+        <h2 id="roadmap-title">From tabletop to orbit.</h2>
+        <p>We’ll work our way out from the plate.</p>
+      </header>
+      <figure class="roadmap-figure">
+        <img src="assets/airlift.webp" width="1360" height="725" alt="Concept image of a delivery drone carrying a golden potato chip above a field." loading="lazy">
+        <figcaption><span>Proposed airlift</span><span>Payload · one chip</span></figcaption>
+      </figure>
+      <ol class="timeline">
+        <li>
+          <p class="timeline-time">Months 0–3</p>
+          <h3>Across the table</h3>
+          <p>Prototype the meal declaration, count leftovers and clear the first contract at the next seat over. Napkins will stand in for custody paperwork.</p>
+        </li>
+        <li>
+          <p class="timeline-time">Months 4–12</p>
+          <h3>Local airspace</h3>
+          <p>Trial drone delivery with an insulated chip bay and a separate sauce compartment. Publish the top speed for a chip with and without batter.</p>
+        </li>
+        <li>
+          <p class="timeline-time">Year two onward</p>
+          <h3>Low Earth orbit</h3>
+          <p>Explore a microsatellite constellation for intercontinental delivery. The engineering team will investigate whether re-entry can double as reheating.</p>
+        </li>
+      </ol>
+      <aside class="plan-b" aria-labelledby="plan-b-title">
+        <p class="eyebrow">Plan B</p>
+        <div>
+          <h3 id="plan-b-title">Sell the domain.</h3>
+          <p>If the potato market fails to clear, we’ll offer <strong>ihavesparechips.com</strong> to teams working on the other chip shortage. The semiconductor industry may have the budget.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="details-section wrap" id="details" aria-labelledby="details-title">
+      <h2 id="details-title">The small print.</h2>
+      <div class="details-list">
+        <details>
+          <summary>Where does my contribution go?</summary>
+          <p>It goes to the creator of Sparechips as voluntary support for this satire project. Contributions carry zero equity, product entitlement or financial return and are non-tax-deductible.</p>
+        </details>
+        <details>
+          <summary>When can I download the app?</summary>
+          <p>The app and delivery roadmap are proposed concepts. For now, the website and one-time contribution form are the project.</p>
+        </details>
+        <details>
+          <summary>Who handles my payment and information?</summary>
+          <p>Stripe handles checkout and collects the details needed for your payment. Sparechips uses the amount and payment status to confirm your contribution. The hypothetical meal profile stays hypothetical.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top" aria-label="Sparechips home"><span class="brand-mark" aria-hidden="true"></span>sparechips<span class="brand-dot">.</span></a>
+      <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <aside class="fund-bar" id="contribute" aria-labelledby="contribute-title">
+    <div class="wrap">
+      <p class="checkout-notice" role="status" data-checkout-notice hidden></p>
+      <form class="fund-form" action="checkout.php" method="post">
+        <div class="fund-intro">
+          <h2 id="contribute-title">Back the round</h2>
+          <span>One-time · AUD</span>
+        </div>
+        <fieldset class="fund-fieldset">
+          <legend class="visually-hidden">Choose a contribution in Australian dollars</legend>
+          <div class="fund-options">
+            <label class="amount-option"><input type="radio" name="amount" value="1"><span>$1</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="5" checked><span>$5</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="10"><span>$10</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="100"><span>$100</span></label>
+            <label class="amount-option"><input type="radio" name="amount" value="custom"><span>Custom</span></label>
+          </div>
+          <label class="custom-amount">
+            <span>Amount (AU$)</span>
+            <input name="custom_amount" type="text" inputmode="decimal" pattern="[0-9]{1,6}([.][0-9]{1,2})?" maxlength="9" placeholder="1.00" title="Enter AU$1 or more, with up to two decimal places">
+          </label>
+        </fieldset>
+        <input type="hidden" name="attempt" value="">
+        <button class="fund-submit" type="submit" aria-describedby="fund-disclosure">
+          <span>Continue <span data-amount-display></span></span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="fund-disclosure" id="fund-disclosure">Support for the creator’s satire project. Gifts are non-tax-deductible and carry zero equity. <a href="#details">Details</a></p>
+      </form>
+    </div>
+  </aside>
+</body>
+</html>
