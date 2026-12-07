@@ -4,7 +4,6 @@ const fundBar = document.getElementById("contribute");
 const form = fundBar.querySelector("form");
 const customAmount = form.elements.namedItem("custom_amount");
 const choice = form.elements.namedItem("amount");
-const attempt = form.elements.namedItem("attempt");
 const submit = form.querySelector(".fund-submit");
 const amountDisplay = submit.querySelector("[data-amount-display]");
 const notice = fundBar.querySelector("[data-checkout-notice]");
@@ -31,21 +30,20 @@ function renderAmount() {
 }
 
 form.addEventListener("input", () => {
-  attempt.value = "";
   renderAmount();
 });
 
 form.addEventListener("submit", (event) => {
-  if (location.protocol === "file:" || document.body.hasAttribute("data-review")) {
-    event.preventDefault();
-    showCheckoutNotice("Review copy. Checkout is available on the deployed site.");
-    return;
-  }
-
-  if (!attempt.value && typeof globalThis.crypto?.randomUUID === "function") {
-    attempt.value = globalThis.crypto.randomUUID();
-  }
+  event.preventDefault();
+  const raw = choice.value === "custom" ? customAmount.value : choice.value;
+  if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(raw)) return;
+  const [dollars, fraction = ""] = raw.split(".");
+  const cents = Number(dollars) * 100 + Number(fraction.padEnd(2, "0"));
+  if (cents < 100) return;
+  const checkout = new URL(form.action);
+  checkout.searchParams.set("prefilled_amount", String(cents));
   submit.disabled = true;
+  window.location.assign(checkout.href);
 });
 
 window.addEventListener("pageshow", () => {
