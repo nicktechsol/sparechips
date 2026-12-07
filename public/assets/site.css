@@ -90,7 +90,7 @@ fieldset { padding: 0; border: 0; min-inline-size: 0; }
   align-items: center;
   color: var(--ink);
   font: 800 1.75rem/1 var(--display);
-  letter-spacing: -.08em;
+  letter-spacing: -.035em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -176,7 +176,7 @@ fieldset { padding: 0; border: 0; min-inline-size: 0; }
 .hero h1 {
   margin: 22px 0 23px;
   font: 800 clamp(3.55rem, 6.35vw, 6.3rem)/.935 var(--display);
-  letter-spacing: -.083em;
+  letter-spacing: -.035em;
 }
 
 .hero h1 em {
@@ -276,7 +276,7 @@ figcaption {
 h2 {
   max-width: 18ch;
   font: 800 clamp(2.65rem, 5.7vw, 5.55rem)/.96 var(--display);
-  letter-spacing: -.075em;
+  letter-spacing: -.035em;
 }
 
 h3 {
@@ -388,7 +388,7 @@ h3 {
 .research-card > p:not(.research-stat) { max-width: 32rem; margin-bottom: 22px; color: var(--muted); }
 .research-stat {
   font: 800 clamp(3.45rem, 7.3vw, 6.4rem)/.92 var(--display);
-  letter-spacing: -.085em;
+  letter-spacing: -.035em;
 }
 
 .research-stat span { font-size: .68em; }
@@ -630,7 +630,7 @@ h3 {
 
 .payment-page h1 {
   font: 800 clamp(2.8rem, 7vw, 5.6rem)/.95 var(--display);
-  letter-spacing: -.076em;
+  letter-spacing: -.035em;
 }
 
 .payment-message { max-width: 35rem; margin-top: 17px; color: var(--muted); font-size: 1.14rem; }
