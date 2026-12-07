@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install a named static site on an Ubuntu Droplet with Caddy.
+# Publish the frontend and a loopback-only checkout service.
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 test -s public/index.html && test -s public/assets/site.js
@@ -10,15 +10,17 @@ for server in nginx apache2; do
     exit 1
   fi
 done
-if ! command -v caddy >/dev/null; then
+if ! test -s /etc/sparechips/stripe.env; then echo "Configure /etc/sparechips/stripe.env before deploying." >&2; exit 1; fi
+if ! command -v caddy >/dev/null || ! test -x /usr/bin/gunicorn; then
   apt-get update -qq
-  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends caddy
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends caddy gunicorn
 fi
 base=/srv/sparechips
 install -d -m 0755 "$base/releases" /etc/caddy/sites.d
 release=$(mktemp -d "$base/releases/site.XXXXXXXX")
 chmod 0755 "$release"
-cp -R public/. "$release/"
+cp -R public server "$release/"
+python3 -m py_compile "$release/server/checkout.py"
 chmod -R a+rX "$release"
 config=/etc/caddy/Caddyfile
 site=/etc/caddy/sites.d/sparechips.caddy
@@ -29,12 +31,20 @@ cp "$config" "$candidate"
 if ! grep -Fqx "import $site" "$config"; then
   printf '\nimport %s\n' "$site" >> "$candidate"
 fi
+if [[ -f "$site" ]]; then cp "$site" "$backup.site"; fi
 cat > "$site" <<'CADDY'
 ihavesparechips.com {
     root * /srv/sparechips/current
     encode zstd gzip
     header X-Content-Type-Options nosniff
-    file_server
+    handle /api/checkout {
+        reverse_proxy 127.0.0.1:18742 {
+            header_up X-Sparechips-Peer {remote_host}
+        }
+    }
+    handle {
+        file_server
+    }
 }
 www.ihavesparechips.com {
     redir https://ihavesparechips.com{uri} permanent
@@ -42,12 +52,16 @@ www.ihavesparechips.com {
 CADDY
 caddy validate --config "$candidate" --adapter caddyfile
 old=$(readlink "$base/current" || true)
-ln -s "$release" "$release.next"
+install -m 0644 deploy/sparechips-checkout.service /etc/systemd/system/sparechips-checkout.service
+systemctl daemon-reload
+ln -s "$release/public" "$release.next"
 mv -Tf "$release.next" "$base/current"
 install -m 0644 "$candidate" "$config"
-if ! systemctl enable --now caddy || ! systemctl reload caddy; then
+if ! systemctl enable sparechips-checkout || ! systemctl restart sparechips-checkout || ! systemctl enable --now caddy || ! systemctl reload caddy; then
+  if [[ -f "$backup.site" ]]; then install -m 0644 "$backup.site" "$site"; fi
   install -m 0644 "$backup" "$config"
   if [[ -n "$old" ]]; then ln -s "$old" "$release.previous"; mv -Tf "$release.previous" "$base/current"; fi
+  systemctl try-restart sparechips-checkout || true
   systemctl reload caddy || true
   exit 1
 fi

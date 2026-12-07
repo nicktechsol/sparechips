@@ -1,0 +1,18 @@
+[Unit]
+Description=Sparechips embedded checkout
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+User=sparechips-pay
+EnvironmentFile=/etc/sparechips/stripe.env
+WorkingDirectory=/srv/sparechips/current/../server
+ExecStart=/usr/bin/gunicorn --bind 127.0.0.1:18742 --workers 1 --threads 4 --timeout 30 checkout:application
+Restart=on-failure
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

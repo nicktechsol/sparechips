@@ -1,13 +1,11 @@
 # Sparechips
 
-A one-page potato-chip logistics satire at [ihavesparechips.com](https://ihavesparechips.com/). The persistent contribution bar opens Stripe-hosted, one-time AUD checkout. Stripe shows the amount and recipient before the visitor pays and handles payment confirmation.
+The chip-shortage satire at [ihavesparechips.com](https://ihavesparechips.com/) accepts voluntary one-time AUD contributions through an embedded Stripe Checkout form. Stripe collects card details in its iframe. The chip and drone drawings use the original compositions in `handoff-assets/`.
 
-## Preview
+## Production
 
-From the repository root run `python3 -m http.server 3000 --directory public` and open `http://localhost:3000`. The contribution buttons open **live** checkout, including from a preview.
+Deploy from a checkout on Ubuntu with `sudo bash deploy/ubuntu.sh`. Caddy provides HTTPS and proxies only `/api/checkout` to the loopback Gunicorn service. The endpoint validates integer cents, limits session creation, and creates idempotent embedded Checkout Sessions. Redirect-based payment methods are disabled.
 
-## DigitalOcean deployment
+Before deploying, configure `/etc/sparechips/stripe.env` as a root-owned file with mode 0600 containing `STRIPE_CHIPS_SECRET` (Checkout Sessions write access) and `STRIPE_CHIPS_PUBLISHABLE` for the same Stripe account and mode. Systemd loads these credentials. Store live values only on the host. Previous website releases remain in `/srv/sparechips/releases`.
 
-On an Ubuntu droplet with the root domain and www pointed at it and inbound TCP ports 80 and 443 open, run `sudo bash deploy/ubuntu.sh` from a checkout. The installer publishes only `public/`, keeps earlier releases under `/srv/sparechips/releases`, and configures Caddy to obtain and renew HTTPS certificates. The www hostname redirects to the root domain. The site does not require PHP, a database, or a Stripe secret on the origin.
-
-The original illustrations are in `handoff-assets/`. Web-optimised images, the share preview, and locally hosted fonts are in `public/assets/`. Font licences ship alongside the fonts.
+Run `python3 -m http.server 3000 --directory public` for a local layout preview. Embedded payment testing requires the backend, Stripe keys, and an allowed origin.

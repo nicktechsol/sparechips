@@ -33,18 +33,90 @@ form.addEventListener("input", () => {
   renderAmount();
 });
 
-form.addEventListener("submit", (event) => {
+const dialog = document.querySelector(".checkout-dialog");
+const status = dialog.querySelector(".checkout-state");
+const retry = dialog.querySelector(".checkout-retry");
+let stripeReady;
+let checkout;
+let sequence = 0;
+let requestId;
+let selectedCents;
+
+function loadStripe() {
+  if (window.Stripe) return Promise.resolve(window.Stripe);
+  if (!stripeReady) {
+    stripeReady = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://js.stripe.com/endive/stripe.js";
+      script.onload = () => resolve(window.Stripe);
+      script.onerror = () => {
+        script.remove();
+        stripeReady = undefined;
+        reject(new Error("Stripe could not load. Check your connection and try again."));
+      };
+      document.head.append(script);
+    });
+  }
+  return stripeReady;
+}
+
+async function openCheckout() {
+  const run = ++sequence;
+  retry.hidden = true;
+  status.textContent = "Loading secure checkout…";
+  if (!dialog.open) dialog.showModal();
+  try {
+    const Stripe = await loadStripe();
+    if (run !== sequence) return;
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({amount: selectedCents, attempt: requestId})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Checkout could not start.");
+    if (run !== sequence) return;
+    const embedded = await Stripe(data.publishableKey).createEmbeddedCheckoutPage({
+      fetchClientSecret: async () => data.clientSecret,
+      onComplete: () => {
+        if (run !== sequence) return;
+        checkout?.destroy();
+        checkout = undefined;
+        requestId = undefined;
+        status.textContent = "Contribution received. Thank you for backing Sparechips.";
+      }
+    });
+    if (run !== sequence) { embedded.destroy(); return; }
+    checkout = embedded;
+    checkout.mount("#stripe-checkout");
+    status.textContent = "";
+  } catch (error) {
+    if (run !== sequence) return;
+    status.textContent = error.message?.startsWith("Please wait") ? error.message :
+      "Secure checkout couldn’t load. Check your connection and try again.";
+    retry.hidden = false;
+  }
+}
+
+form.addEventListener("submit", event => {
   event.preventDefault();
   const raw = choice.value === "custom" ? customAmount.value : choice.value;
   if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(raw)) return;
   const [dollars, fraction = ""] = raw.split(".");
   const cents = Number(dollars) * 100 + Number(fraction.padEnd(2, "0"));
-  if (cents < 100) return;
-  const checkout = new URL(form.action);
-  checkout.searchParams.set("prefilled_amount", String(cents));
-  submit.disabled = true;
-  window.location.assign(checkout.href);
+  if (cents < 100 || dialog.open) return;
+  selectedCents = cents;
+  requestId = crypto.randomUUID();
+  openCheckout();
 });
+dialog.querySelector("[data-close-checkout]").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => {
+  sequence++;
+  checkout?.destroy();
+  checkout = undefined;
+  submit.focus({ preventScroll: true });
+});
+retry.addEventListener("click", openCheckout);
 
 window.addEventListener("pageshow", () => {
   submit.disabled = false;

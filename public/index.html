@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/bricolage.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=c0179dc2">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=ink-checkout-1">
+  <script src="assets/site.js?v=ink-checkout-1" defer></script>
   <noscript><style>.fund-form .fund-fieldset, .fund-form button { display: none; } .fund-form noscript { align-self: center; }</style></noscript>
 </head>
 <body id="top">
@@ -228,7 +228,7 @@
   <aside class="fund-bar" id="contribute" aria-labelledby="contribute-title">
     <div class="wrap">
       <p class="checkout-notice" role="status" data-checkout-notice hidden></p>
-      <form class="fund-form" action="https://buy.stripe.com/28E7sN6H41Ka5P6eZxfEk00" method="get">
+      <form class="fund-form" action="/api/checkout" method="post">
         <div class="fund-intro">
           <h2 id="contribute-title">Back the round</h2>
           <span>One-time · AUD</span>
@@ -247,7 +247,7 @@
             <input name="custom_amount" type="text" inputmode="decimal" pattern="[0-9]{1,6}([.][0-9]{1,2})?" maxlength="9" placeholder="1.00" title="Enter AU$1 or more, with up to two decimal places">
           </label>
         </fieldset>
-        <noscript><p><a href="https://buy.stripe.com/28E7sN6H41Ka5P6eZxfEk00">Choose your amount at Stripe Checkout</a></p></noscript>
+        <noscript><p>Enable JavaScript to open the secure payment form.</p></noscript>
         <button class="fund-submit" type="submit" aria-describedby="fund-disclosure">
           <span>Continue <span data-amount-display></span></span><span class="button-arrow" aria-hidden="true">→</span>
         </button>
@@ -255,5 +255,14 @@
       </form>
     </div>
   </aside>
+  <dialog class="checkout-dialog" aria-labelledby="checkout-title">
+    <header class="checkout-heading">
+      <h2 id="checkout-title">Your contribution</h2>
+      <button type="button" data-close-checkout aria-label="Close checkout">Close ×</button>
+    </header>
+    <p class="checkout-state" role="status"></p>
+    <div id="stripe-checkout"></div>
+    <button type="button" class="checkout-retry button button-dark" hidden>Try again</button>
+  </dialog>
 </body>
 </html>

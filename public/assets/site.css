@@ -699,3 +699,26 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.checkout-dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: min(90dvh, 920px);
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+.checkout-dialog::backdrop { background: rgb(25 30 21 / 65%); }
+body:has(.checkout-dialog[open]) { overflow: hidden; }
+.checkout-heading {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 14px 20px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.checkout-heading h2 { font: 750 1.35rem/1.1 var(--display); }
+.checkout-heading button { border: 1px solid var(--line); border-radius: 5px; padding: 8px 12px; background: white; color: var(--ink); }
+.checkout-state:not(:empty), .checkout-retry { margin: 20px; }
+#stripe-checkout { width: 100%; }
