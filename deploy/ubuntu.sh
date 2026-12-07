@@ -52,6 +52,9 @@ www.ihavesparechips.com {
 CADDY
 caddy validate --config "$candidate" --adapter caddyfile
 old=$(readlink "$base/current" || true)
+old_api=$(readlink "$base/checkout-code" || true)
+ln -s "$release/server" "$release.api"
+mv -Tf "$release.api" "$base/checkout-code"
 install -m 0644 deploy/sparechips-checkout.service /etc/systemd/system/sparechips-checkout.service
 systemctl daemon-reload
 ln -s "$release/public" "$release.next"
@@ -61,6 +64,7 @@ if ! systemctl enable sparechips-checkout || ! systemctl restart sparechips-chec
   if [[ -f "$backup.site" ]]; then install -m 0644 "$backup.site" "$site"; fi
   install -m 0644 "$backup" "$config"
   if [[ -n "$old" ]]; then ln -s "$old" "$release.previous"; mv -Tf "$release.previous" "$base/current"; fi
+  if [[ -n "$old_api" ]]; then ln -s "$old_api" "$release.old-api"; mv -Tf "$release.old-api" "$base/checkout-code"; fi
   systemctl try-restart sparechips-checkout || true
   systemctl reload caddy || true
   exit 1
