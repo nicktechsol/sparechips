@@ -61,7 +61,7 @@ def application(env, start):
         return reply(start, "429 Too Many Requests", {"error": "Please wait a minute and try again."})
 
     params = {"ui_mode": "embedded_page", "mode": "payment", "redirect_on_completion": "never",
-              "payment_method_types[0]": "card", "line_items[0][quantity]": 1,
+              "allowed_payment_method_types[0]": "card", "line_items[0][quantity]": 1,
               "line_items[0][price_data][currency]": "aud",
               "line_items[0][price_data][unit_amount]": cents,
               "line_items[0][price_data][product_data][name]": "Sparechips · Back the round",
