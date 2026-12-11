@@ -1,0 +1,56 @@
+name: Deploy Sparechips
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sparechips-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy the triggering commit
+        env:
+          DEPLOY_KEY: ${{ secrets.SPARECHIPS_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SPARECHIPS_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_KEY:?Configure SPARECHIPS_DEPLOY_KEY in Actions secrets}"
+          : "${KNOWN_HOSTS:?Configure SPARECHIPS_KNOWN_HOSTS in Actions secrets}"
+          umask 077
+          keys=$(mktemp -d)
+          trap 'rm -rf -- "$keys"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$keys/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$keys/hosts"
+          ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$keys/hosts" -o IdentitiesOnly=yes -i "$keys/key" \
+            root@209.38.85.1 "bash -se -- $GITHUB_SHA" <<'REMOTE'
+          set -euo pipefail
+          stage=$(mktemp -d)
+          trap 'rm -rf -- "$stage"' EXIT
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://codeload.github.com/nicktechsol/sparechips/tar.gz/$1" -o "$stage/site.tgz"
+          tar -xzf "$stage/site.tgz" --strip-components=1 -C "$stage"
+          bash "$stage/deploy/ubuntu.sh"
+          systemctl is-active --quiet sparechips-round.timer
+          systemctl is-active --quiet sparechips-checkout
+          systemctl is-active --quiet caddy
+          REMOTE
+      - name: Verify the public release
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://ihavesparechips.com
+          curl -fsS --retry 4 --retry-all-errors "$url/?release=$GITHUB_SHA" -o "$RUNNER_TEMP/home.html"
+          grep -Fq 'data-round-total' "$RUNNER_TEMP/home.html"
+          curl -fsS --retry 4 --retry-all-errors "$url/api/fundraising" |
+            jq -e '.target == 10000000 and (.total | type == "number" and . >= 1236000)'
