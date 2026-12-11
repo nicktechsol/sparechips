@@ -37,6 +37,15 @@ def reply(start, status, data):
 
 
 def application(env, start):
+    if env.get("PATH_INFO") == "/api/fundraising":
+        if env.get("REQUEST_METHOD") != "GET":
+            return reply(start, "405 Method Not Allowed", {"error": "Use GET."})
+        try:
+            with open("/var/lib/sparechips-round/progress.json") as source:
+                snapshot = json.load(source)
+            return reply(start, "200 OK", {key: snapshot[key] for key in ("target", "total")})
+        except (OSError, ValueError, KeyError):
+            return reply(start, "503 Service Unavailable", {"error": "Progress temporarily unavailable."})
     if env.get("PATH_INFO") != "/api/checkout":
         return reply(start, "404 Not Found", {"error": "Unknown endpoint."})
     if env.get("REQUEST_METHOD") != "POST":

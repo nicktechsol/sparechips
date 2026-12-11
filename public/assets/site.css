@@ -722,3 +722,11 @@ body:has(.checkout-dialog[open]) { overflow: hidden; }
 .checkout-heading button { border: 1px solid var(--line); border-radius: 5px; padding: 8px 12px; background: white; color: var(--ink); }
 .checkout-state:not(:empty), .checkout-retry { margin: 20px; }
 #stripe-checkout { width: 100%; }
+
+.round-progress { margin-bottom: .55rem; }
+.round-caption { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font: 500 .72rem/1.3 var(--mono); }
+.round-caption strong { color: var(--lime); }
+.round-progress progress { display: block; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; width: 100%; height: .42rem; margin-top: .28rem; background: #454b40; color: var(--lime); }
+.round-progress progress::-webkit-progress-bar { background: #454b40; }
+.round-progress progress::-webkit-progress-value { background: var(--lime); border-radius: 1rem; }
+.round-progress progress::-moz-progress-bar { background: var(--lime); border-radius: 1rem; }

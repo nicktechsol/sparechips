@@ -37,7 +37,8 @@ ihavesparechips.com {
     root * /srv/sparechips/current
     encode zstd gzip
     header X-Content-Type-Options nosniff
-    handle /api/checkout {
+    @payments path /api/checkout /api/fundraising
+    handle @payments {
         reverse_proxy 127.0.0.1:18742 {
             header_up X-Sparechips-Peer {remote_host}
         }
@@ -56,7 +57,10 @@ old_api=$(readlink "$base/checkout-code" || true)
 ln -s "$release/server" "$release.api"
 mv -Tf "$release.api" "$base/checkout-code"
 install -m 0644 deploy/sparechips-checkout.service /etc/systemd/system/sparechips-checkout.service
+install -m 0644 deploy/sparechips-round.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
+systemctl start sparechips-round.service
+systemctl enable --now sparechips-round.timer
 ln -s "$release/public" "$release.next"
 mv -Tf "$release.next" "$base/current"
 install -m 0644 "$candidate" "$config"

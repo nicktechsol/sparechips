@@ -174,3 +174,32 @@ shareButton.addEventListener("click", async () => {
     window.prompt("Copy the Sparechips link", publicUrl);
   }
 });
+
+const meter = fundBar.querySelector("progress");
+const roundTotal = fundBar.querySelector("[data-round-total]");
+let refreshingRound = false;
+
+async function refreshRound() {
+  if (refreshingRound || document.hidden) return;
+  refreshingRound = true;
+  try {
+    const response = await fetch("/api/fundraising", {cache: "no-store"});
+    if (!response.ok) return;
+    const {total, target} = await response.json();
+    if (!Number.isSafeInteger(total) || !Number.isSafeInteger(target) || target <= 0) return;
+    const amount = (total / 100).toLocaleString("en-AU", {
+      minimumFractionDigits: total % 100 ? 2 : 0, maximumFractionDigits: 2
+    });
+    roundTotal.textContent = "A$" + amount + " raised";
+    meter.max = target / 100;
+    meter.value = Math.min(total, target) / 100;
+    meter.setAttribute("aria-valuetext", roundTotal.textContent + " towards A$100,000");
+  } catch {
+    // Keep the last confirmed reading while offline.
+  } finally {
+    refreshingRound = false;
+  }
+}
+refreshRound();
+setInterval(refreshRound, 15000);
+document.addEventListener("visibilitychange", refreshRound);

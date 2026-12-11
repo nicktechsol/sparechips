@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/bricolage.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=ink-checkout-1">
-  <script src="assets/site.js?v=ink-checkout-1" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=round-meter-1">
+  <script src="assets/site.js?v=round-meter-1" defer></script>
   <noscript><style>.fund-form .fund-fieldset, .fund-form button { display: none; } .fund-form noscript { align-self: center; }</style></noscript>
 </head>
 <body id="top">
@@ -227,6 +227,10 @@
 
   <aside class="fund-bar" id="contribute" aria-labelledby="contribute-title">
     <div class="wrap">
+      <div class="round-progress">
+        <div class="round-caption"><strong data-round-total>A$12,360 opening balance</strong><span>A$100,000 goal</span></div>
+        <progress aria-label="Fundraising progress in Australian dollars" max="100000" value="12360"></progress>
+      </div>
       <p class="checkout-notice" role="status" data-checkout-notice hidden></p>
       <form class="fund-form" action="/api/checkout" method="post">
         <div class="fund-intro">
@@ -251,7 +255,7 @@
         <button class="fund-submit" type="submit" aria-describedby="fund-disclosure">
           <span>Continue <span data-amount-display></span></span><span class="button-arrow" aria-hidden="true">→</span>
         </button>
-        <p class="fund-disclosure" id="fund-disclosure">Support for the creator’s satire project. Gifts are non-tax-deductible and carry zero equity. <a href="#details">Details</a></p>
+        <p class="fund-disclosure" id="fund-disclosure">Includes an A$12,360 opening balance. Support for the creator’s satire project. Gifts are non-tax-deductible and carry zero equity. <a href="#details">Details</a></p>
       </form>
     </div>
   </aside>

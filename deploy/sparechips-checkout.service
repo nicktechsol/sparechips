@@ -4,6 +4,8 @@ After=network-online.target
 
 [Service]
 DynamicUser=yes
+StateDirectory=sparechips-round
+StateDirectoryMode=0755
 User=sparechips-pay
 EnvironmentFile=/etc/sparechips/stripe.env
 WorkingDirectory=/srv/sparechips
